@@ -2,7 +2,7 @@
 
 **Open, citable Python library to estimate the at-berth CO₂ that Onshore Power Supply (OPS) would avoid for liquid bulk (tanker) vessels, following the IMO Fourth Greenhouse Gas Study (2020) method**
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20708090.svg)](https://doi.org/10.5281/zenodo.20708090)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20708089.svg)](https://doi.org/10.5281/zenodo.20708089)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org)
 [![Tests](https://img.shields.io/badge/tests-pytest-informational)](tests/)
@@ -86,9 +86,9 @@ By ship type, and net of the grid emissions of the shore power:
 from maritime_co2 import suggest_ship_type
 
 calls["ship_type"] = calls["product"].map(suggest_ship_type)
-result = estimate_ops_savings(calls, ship_type_col="ship_type", grid_factor=0.0545)  # Brazil, 2024 average (MCTI)
+result = estimate_ops_savings(calls, ship_type_col="ship_type", grid_factor=0.0461)  # Brazil, 2025 annual average of the SIN (MCTI)
 print(result[["co2_avoided_tonnes", "grid_co2_tonnes", "net_avoided_tonnes"]].sum().round(1))
-# co2_avoided_tonnes 2253.8 · grid_co2_tonnes 207.1 · net_avoided_tonnes 2046.7
+# co2_avoided_tonnes 2253.8 · grid_co2_tonnes 175.2 · net_avoided_tonnes 2078.6
 ```
 
 The sample has no cargo capacity, so gas tankers are sized here by deadweight; every LPG carrier in it is below 9,000 dwt and falls in the first capacity band (240 kW).
@@ -135,7 +135,7 @@ pytest
 
 Metadata in [`CITATION.cff`](CITATION.cff).
 
-> Cunha, D. R., Oliveira, C. B. M., & Santos, V. R. P. (2026). *maritime-co2: OPS-avoidable at-berth CO₂ for liquid bulk (tanker) vessels* (Version 0.2.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.20708090
+> Cunha, D. R., Oliveira, C. B. M., & Santos, V. R. P. (2026). *maritime-co2: OPS-avoidable at-berth CO₂ for liquid bulk (tanker) vessels* (Version 0.2.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.20708089
 
 ## Author and licence
 
